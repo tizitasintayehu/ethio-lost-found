@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="contact.css" />
+  <script src="auth.js"></script>
+</head>
+<body>
+  <h1>Contact Us</h1>
+  <p>If you have questions or suggestions, fill out the form below:</p>
+  
+  <input type="text" id="name" placeholder="Your Name">
+  <input type="text" id="phone Number" placeholder="Your Phone Number">
+  <input type="email" id="email" placeholder="Your Email">
+  <textarea id="message" placeholder="Your Message"></textarea>
+  <button onclick="sendMessage()">Send Message</button>
+  
+  <p><a href="index.html">← Back to Home</a></p>
+  
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="post_lost.html">Post Lost</a>
+    <a href="post_found.html">Post Found</a>
+    <a href="browse.html">Browse</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a>
+  </nav>
+  
+  <script>
+    function sendMessage() {
+      let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if(!currentUser) {
+        alert("Please login to send a message!");
+        window.location.href = "login.html";
+        return;
+      }
+      
+      const name = document.getElementById('name').value;
+      const phonenumber = document.getElementById('phone number').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      if(name && email && message){
+        alert('Thank you, ' + name + '! Your message has been sent.');
+        document.getElementById('name').value = '';
+        document.getElementById('phone number').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+
+      } else {
+        alert('Please fill all fields.');
+      }
+    }
+  </script>
+
+</body>
+</html>

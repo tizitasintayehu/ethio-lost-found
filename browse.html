@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Browse Items</title>
+<link rel="stylesheet" href="browse.css">
+<script src="auth.js"></script> <!-- Add this line -->
+</head>
+<body>
+<h1>Browse Lost & Found Items</h1>
+<input type="text" id="search" placeholder="Search item name or location" onkeyup="searchItems()">
+<h2>Lost Items</h2>
+<div id="lostList"></div>
+<h2>Found Items</h2>
+<div id="foundList"></div>
+<p><a href="index.html">← Back to Home</a></p>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Signup</a>
+  <a href="post_lost.html">Post Lost</a>
+  <a href="post_found.html">Post Found</a>
+  <a href="browse.html">Browse</a>
+  <a href="contact.html">Contact</a>
+  <a href="about.html">About</a>
+
+</nav>
+
+<script>
+// Get current user
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+// Display items function
+function displayItems(items, container, type){
+  container.innerHTML = "";
+  
+  if(items.length === 0) {
+    container.innerHTML = "<p style='text-align:center;'>No items to display</p>";
+    return;
+  }
+  
+  items.forEach(function(item, index){
+    // Check if this item belongs to current user
+    let isMyItem = currentUser && item.userEmail && item.userEmail === currentUser.email;
+    
+    // Create item HTML
+    let itemHTML = `
+      <div class="item">
+        <div class="item-details">
+          <strong>Name:</strong> ${item.name}<br>
+          <strong>Category:</strong> ${item.category || "N/A"}<br>
+          <strong>Location:</strong> ${item.location}<br>
+          <strong>Date:</strong> ${item.date || "N/A"}<br>
+          <strong>Contact:</strong> ${item.contact}<br>
+    `;
+  
+    // Add "Posted by Me" tag if it's user's item
+    if(isMyItem) {
+      itemHTML += `<strong style="color:green;">✓ Posted by Me</strong><br>`;
+    }
+    
+    itemHTML += `</div>`;
+    
+    // Add image if exists
+    if(item.image) {
+      itemHTML += `<img src="${item.image}" alt="Item image">`;
+    }
+    
+    // Add delete button ONLY if it's user's item
+    if(isMyItem) {
+      itemHTML += `<button onclick="deleteItem('${type}', ${index})" style="background-color:red; color:white; margin-left:10px;">Delete</button>`;
+    }
+    
+    itemHTML += `</div>`;
+    
+    container.innerHTML += itemHTML;
+  });
+}
+
+// Load all items
+function loadItems(){
+  let lostItems = JSON.parse(localStorage.getItem("lostItems")) || [];
+  let foundItems = JSON.parse(localStorage.getItem("foundItems")) || [];
+  displayItems(lostItems, document.getElementById("lostList"), "lost");
+  displayItems(foundItems, document.getElementById("foundList"), "found");
+}
+
+// Search items by name or location
+function searchItems(){
+  let query = document.getElementById("search").value.toLowerCase();
+  let lostItems = JSON.parse(localStorage.getItem("lostItems")) || [];
+  let foundItems = JSON.parse(localStorage.getItem("foundItems")) || [];
+
+  let filteredLost = lostItems.filter(item =>
+    item.name.toLowerCase().includes(query) ||
+    (item.location && item.location.toLowerCase().includes(query))
+  );
+
+  let filteredFound = foundItems.filter(item =>
+    item.name.toLowerCase().includes(query) ||
+    (item.location && item.location.toLowerCase().includes(query))
+  );
+  displayItems(filteredLost, document.getElementById("lostList"), "lost");
+  displayItems(filteredFound, document.getElementById("foundList"), "found");
+}
+// Delete item
+function deleteItem(type, index){
+  if(!currentUser) {
+    alert("Please login to delete items");
+    return;
+  }
+  
+  if(type === "lost"){
+    let lostItems = JSON.parse(localStorage.getItem("lostItems")) || [];
+    
+    // Check if user owns this item
+    if(lostItems[index].userEmail !== currentUser.email) {
+      alert("You can only delete your own items!");
+      return;
+    }
+    lostItems.splice(index, 1);
+    localStorage.setItem("lostItems", JSON.stringify(lostItems));
+  } else {
+    let foundItems = JSON.parse(localStorage.getItem("foundItems")) || [];
+    
+    // Check if user owns this item
+    if(foundItems[index].userEmail !== currentUser.email) {
+      alert("You can only delete your own items!");
+      return;
+    }
+    foundItems.splice(index, 1);
+    localStorage.setItem("foundItems", JSON.stringify(foundItems));
+  }
+  
+  alert("Item deleted successfully!");
+  loadItems(); // Reload items
+}
+// Initial load
+loadItems();
+</script>
+</body>
+</html>

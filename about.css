@@ -1,0 +1,133 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background: url('photos/about_image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding: 30px;
+    color: white;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.about-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.about-section:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.about-section h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.about-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: white;
+}
+
+.about-section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.about-section li {
+    padding: 8px 0;
+    font-size: 18px;
+    color: white;
+}
+
+.contact-btn {
+    background-color: green;
+    color: white;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+.contact-btn:hover {
+    background-color: blue;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #ffcc00;
+}
+
+nav {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+nav a {
+    display: inline;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: purple;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+    
+    .about-container {
+        padding: 15px;
+    }
+    
+    .about-section h2 {
+        font-size: 24px;
+    }
+    
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        font-size: 12px;
+    }
+}

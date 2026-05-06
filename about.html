@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us - Ethio Lost & Found</title>
+    <link rel="stylesheet" href="about.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <h1>📌 About Ethio Lost & Found</h1>
+    
+    <div class="about-container">
+        <div class="about-section">
+            <h2>🌟 Our Mission</h2>
+            <p>Helping people in Ethiopia reconnect with their lost belongings and return found items to their rightful owners.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>💡 How It Works</h2>
+            <ul>
+                <li>📝 <strong>Sign up</strong> for a free account</li>
+                <li>🔍 <strong>Post lost or found items</strong> with details and photos</li>
+                <li>🔎 <strong>Browse items</strong> posted by others</li>
+                <li>📞 <strong>Contact the owner</strong> using the provided contact info</li>
+                <li>✅ <strong>Delete your items</strong> when they are resolved</li>
+            </ul>
+        </div>
+
+        <div class="about-section">
+            <h2>🙏 Why Choose Us?</h2>
+            <ul>
+                <li>✅ Free to use for everyone in Ethiopia</li>
+                <li>✅ Simple and easy-to-use interface</li>
+                <li>✅ Quick search by item name or location</li>
+                <li>✅ Secure - only you can delete your own posts</li>
+                <li>✅ Available 24/7 on any device</li>
+            </ul>
+        </div>
+
+        <div class="about-section">
+            <h2>📊 Our Impact</h2>
+            <p>Since our launch, we've helped <strong>hundreds of people</strong> in Ethiopia find their lost items including:</p>
+            <ul>
+                <li>📱 Phones and electronic devices</li>
+                <li>👛 Wallets and ID cards</li>
+                <li>🎒 Bags and personal belongings</li>
+                <li>📄 Important documents</li>
+                <li>🔑 Keys and other valuables</li>
+            </ul>
+        </div>
+
+        <div class="about-section">
+            <h2>📞 Contact Us</h2>
+            <p>Have questions or suggestions? We'd love to hear from you!</p>
+            <p>📧 Email: support@ethiolostfound.com</p>
+            <p>📱 Phone: +251-XXX-XXX-XXX</p>
+            <p>📍 Based in Addis Ababa, Ethiopia</p>
+            <button onclick="location.href='contact.html'" class="contact-btn">Send Message</button>
+        </div>
+    </div>
+
+    <p><a href="index.html">← Back to Home</a></p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+        <a href="post_lost.html">Post Lost</a>
+        <a href="post_found.html">Post Found</a>
+        <a href="browse.html">Browse</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <script>
+        // Display user name if logged in
+        let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        if(currentUser) {
+            console.log("Logged in as: " + currentUser.name);
+        }
+    </script>
+</body>
+</html>

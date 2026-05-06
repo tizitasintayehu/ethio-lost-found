@@ -1,0 +1,42 @@
+ body 
+    { font-family: 'Times New Roman', Times, serif;
+        background: url('photos/login_image.jpeg') no-repeat center center fixed;
+          background-size: cover;
+          text-align: left;
+          color: white;
+       margin: 20px; 
+      }
+      h1{
+        text-align: left;
+        color: white;
+      }
+    input
+     { 
+      display: block; 
+      margin: 10px;
+       padding: 8px; 
+       width: 250px; }
+    button
+     { 
+      padding: 8px 15px; 
+      cursor: pointer;
+       background-color: green;
+        color: white;
+         border: none;
+          border-radius: 4px; 
+         }
+    button:hover
+     { text-align: left;
+      color: red;
+      background-color:blue; 
+    }
+a {
+    text-align: left;
+  color: yellow;
+  margin: 0 15px;
+  font-weight: bold;
+}
+a:hover
+ {
+  color: blue;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ethio Lost And Found</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <h1>Welcome to Ethio Lost And Found Items</h1>
+  <p>Helping people in Ethiopia find their lost items or return found items.</p>
+ <h2><p>Welcome, <span id="userName">Guest</span>!</p></h2>
+  <div id="authLinks">
+    <a href="login.html">Login</a> | 
+    <a href="signup.html">Signup</a>
+  </div>
+  <div>
+     <button onclick="location.href='Login.html'">Login</button>
+    <button onclick="location.href='Signup.html'">SignUp</button>
+    <button onclick="location.href='post_lost.html'">Post Lost Item</button>
+    <button onclick="location.href='post_found.html'">Post Found Item</button>
+    <button onclick="location.href='browse.html'">Browse Items</button>
+    <button onclick="location.href='contact.html'">Contact</button>
+    <button onclick="location.href='about.html'">About</button>
+
+    
+   
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="post_lost.html">Post Lost</a>
+    <a href="post_found.html">Post Found</a>
+    <a href="browse.html">Browse</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a> 
+
+  </nav>
+  <script>
+    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if(currentUser){
+      document.getElementById("userName").innerText = currentUser.name;
+      document.getElementById("authLinks").innerHTML = '<button onclick="logout()">Logout</button>';
+    }
+    function logout(){
+      localStorage.removeItem("currentUser");
+      alert("You are logged out.");
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

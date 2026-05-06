@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <h1>Create Account</h1>
+  <input type="text" id="name" placeholder="Full Name">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <input type="password" id="confirmPassword" placeholder="Confirm Password">
+  <button onclick="signup()">Signup</button>
+  <p>Already have an account? <a href="login.html">Login here</a></p>
+  <p><a href="index.html">← Back to Home</a></p>
+  <script>
+    function signup() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim().toLowerCase(); 
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+      if(name === "" || email === "" || password === "" || confirmPassword === ""){
+        alert("Please fill all fields");
+        return;
+      }
+      if(password !== confirmPassword){
+        alert("Passwords do not match");
+        return;
+      }
+      if(password.length < 4) {
+        alert("Password must be at least 4 characters");
+        return;
+      }
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      
+      console.log("Current users before signup:", users);
+      let userExists = users.find(u => u.email.toLowerCase() === email);
+      if(userExists) {
+        alert("Email already registered! Please login.");
+        window.location.href = "login.html";
+        return;
+      }
+      let newUser = {
+        name: name,
+        email: email,
+        password: password
+      };
+
+      users.push(newUser);
+      localStorage.setItem("users", JSON.stringify(users));
+      
+      console.log("Users after signup:", JSON.parse(localStorage.getItem("users")));
+      console.log("New user added:", newUser);
+
+      alert("Signup successful! Please login.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

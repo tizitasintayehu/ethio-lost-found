@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Post Found Item</title>
+  <link rel="stylesheet" href="postf.css">
+  <script src="auth.js"></script>
+</head>
+<body>
+  <h1>Post Found Item</h1>
+  <p>Select from this list:</p>
+  <select id="category">
+    <option value="" disabled selected>Select Category</option>
+    <option selected>Phone</option>
+    <option>Wallet</option>
+    <option>Bag</option>
+    <option>ID Card</option>
+    <option>Document</option>
+    <option>Keys</option>
+    <option>Other</option>
+  </select>
+  <br><br>
+  <input type="text" id="foundName" placeholder="Item Name">
+  <input type="date" id="date">
+  <input type="text" id="location" placeholder="Enter Location (Example: Bole)">
+  <input type="text" id="foundContact" placeholder="Contact Number">
+  <input type="file" id="foundImage" accept="image/*">
+
+  <br><br>
+  <button onclick="addFoundItem()">Add Found Item</button>
+  <br><br>
+  <p><a href="index.html">← Back to Home</a></p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="post_lost.html">Post Lost</a>
+    <a href="post_found.html">Post Found</a>
+    <a href="browse.html">Browse</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+ <script>
+    function addFoundItem(){
+      let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if(!currentUser) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+      }
+
+      let name = document.getElementById("foundName").value;
+      let location = document.getElementById("location").value;
+      let contact = document.getElementById("foundContact").value;
+      let category = document.getElementById("category").value;
+      let date = document.getElementById("date").value;
+
+      if(name === "" || location === "" || contact === "" || date === "" || !category){
+        alert("Please fill all fields!");
+        return;
+      }
+
+      let foundItems = JSON.parse(localStorage.getItem("foundItems")) || [];
+
+      foundItems.push({
+        name: name,
+        location: location,
+        contact: contact,
+        category: category,
+        date: date,
+        userEmail: currentUser.email,
+        userName: currentUser.name
+      });
+
+      localStorage.setItem("foundItems", JSON.stringify(foundItems));
+      alert("Found item added successfully!");
+      
+      document.getElementById("foundName").value = "";
+      document.getElementById("location").value = "";
+      document.getElementById("foundContact").value = "";
+      document.getElementById("category").value = "";
+      document.getElementById("date").value = "";
+    }
+ </script>
+</body>
+</html>
